@@ -1,0 +1,20 @@
+# Ignore files that don't need to be deployed
+*.md
+docs/
+.cursor/
+.env.example
+*.lock
+test_*.py
+debug_*.py
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.git/
+.gitignore
