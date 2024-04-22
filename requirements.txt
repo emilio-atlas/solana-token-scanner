@@ -1,0 +1,51 @@
+# KeroSystems Scanner - Dependencies
+# Updated: 2026-01-31 - Fixed dependency conflicts
+
+# Telegram Bot
+python-telegram-bot>=21.7  # Updated to support httpx 0.28+
+
+# API Framework
+fastapi==0.109.0
+uvicorn==0.27.0
+
+# Data Validation
+pydantic==2.5.3
+pydantic-settings==2.1.0
+
+# HTTP Client
+aiohttp==3.9.1
+httpx>=0.28.0  # Updated to be compatible with solana>=0.36.0
+requests==2.31.0  # For sync HTTP calls
+
+# Database
+asyncpg==0.29.0
+
+# Cache
+redis==5.0.1
+
+# Environment
+python-dotenv==1.0.0
+
+# Logging
+structlog==24.1.0
+
+# Utilities
+tenacity==8.2.3  # Retry logic
+
+# Image Generation (Dynamic Scan Cards)
+Pillow==10.2.0   # Image manipulation for scan cards
+matplotlib==3.8.2  # Chart generation
+mplfinance==0.12.10b0  # Candlestick charts
+
+# Solana (trading: RPC send/confirm; scanner forensics may use solders only)
+solana>=0.36.0   # AsyncClient, TxOpts, get_signature_statuses (Phase 2 trading)
+solders>=0.23.0  # Updated to be compatible with solana>=0.36.0
+base58==2.1.1    # Base58 encoding for Solana addresses
+
+# Security (wallet encryption)
+cryptography>=42.0.0  # AES-256-GCM encryption for private keys
+
+# Pump.fun Trend Detection Module (optional - install separately if needed)
+websockets>=12.0        # Helius WebSocket for real-time mint detection
+# sentence-transformers>=2.2.0  # MOVED TO requirements-optional.txt - Very heavy (100MB+), only install if clustering enabled
+numpy>=1.24.0           # Vector operations for embeddings

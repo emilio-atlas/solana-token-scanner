@@ -1,0 +1,5 @@
+# Optional heavy dependencies - only install if needed
+# Install with: pip install -r requirements-optional.txt
+
+# Text embeddings for clustering (very heavy - downloads ML models)
+sentence-transformers>=2.2.0
