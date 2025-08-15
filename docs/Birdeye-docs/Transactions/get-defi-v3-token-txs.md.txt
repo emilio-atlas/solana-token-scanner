@@ -1,0 +1,859 @@
+# Trades - Token (V3)
+
+Retrieve a list of trades with various filters of a specified token.
+
+<Tabs>
+  <Tab title="Usage Notes">
+    * Solana notes:
+      * Transaction data includes `signers` — a list of accounts that authorize the transaction with their signatures.
+    * If time range and block number range are not provided:
+      * If sort\_by = block\_unix\_time, default to fetching swaps within the last 7 days.
+      * If sort\_by = block\_number, default to fetching swaps within the last 500,000 blocks.
+    * Only one type of filter is accepted: either block time range or block number range.
+    * If filtering by block time (after\_time, before\_time), only allow sorting by block\_unix\_time.
+    * If filtering by block number (after\_block\_number, before\_block\_number), only allow sorting by block\_number.
+    * Constraints:
+      * Block time range: cannot exceed 30 days.
+      * Block number range: cannot exceed 500,000 blocks.
+      * If only after\_time is provided (no before\_time), it must be within the last 30 days.
+      * If only after\_block\_number is provided (no before\_block\_number), it must be within the most recent 500,000 blocks.
+  </Tab>
+
+  <Tab title="Accessibility">
+    * Standard
+    * Lite
+    * Starter
+    * Premium
+    * Business
+    * Enterprise
+  </Tab>
+
+  <Tab title="Chain Supported">
+    **All chain ⛓️ ✨**
+  </Tab>
+</Tabs>
+
+<Accordion title="Ideas 💡" icon="fa-info-circle">
+  * Track the latest DEX trades for a specific token across all supported DEXes.
+  * Ideal for analyzing token activity, trading momentum, or unusual volume spikes.
+  * Supports pagination for building continuous trade history views.
+  * Great for use in token detail pages, bots, and DeFi monitoring tools.
+</Accordion>
+
+# OpenAPI definition
+
+```json
+{
+  "openapi": "3.1.0",
+  "info": {
+    "version": "1.1.0",
+    "title": "Birdeye Data Services APIs",
+    "description": "To utilize the Birdeye Data Services APIs, an API key is required for authentication. You can obtain an API key by signing up for a bds.birdeye.so account and generating an API key in your account settings. Include this API key in the headers of your API requests for authentication.\n\nHere's a step-by-step guide on how to obtain an API key: [Birdeye Data Services Authentication and API Keys](https://docs.birdeye.so/docs/authentication-api-keys)"
+  },
+  "servers": [
+    {
+      "url": "https://public-api.birdeye.so"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Transactions"
+    }
+  ],
+  "paths": {
+    "/defi/v3/token/txs": {
+      "get": {
+        "tags": [
+          "Transactions"
+        ],
+        "summary": "Trades - Token (V3)",
+        "description": "Retrieve a list of trades with various filters of a specified token.",
+        "parameters": [
+          {
+            "name": "x-chain",
+            "description": "A chain name listed in supported networks.",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "solana",
+                "ethereum",
+                "arbitrum",
+                "avalanche",
+                "bsc",
+                "optimism",
+                "polygon",
+                "base",
+                "zksync",
+                "monad",
+                "sui",
+                "aptos",
+                "fogo",
+                "mantle",
+                "sui"
+              ],
+              "default": "solana"
+            }
+          },
+          {
+            "name": "address",
+            "description": "The address of the token contract.",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "wsol": {
+                "value": "So11111111111111111111111111111111111111112"
+              },
+              "solana": {
+                "value": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+              },
+              "ethereum": {
+                "value": "0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce"
+              },
+              "solana_scaled_ui": {
+                "value": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh"
+              }
+            }
+          },
+          {
+            "name": "offset",
+            "description": "Make sure offset + limit <= 10000",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 9999
+            }
+          },
+          {
+            "name": "limit",
+            "description": "Limit the number of records returned.",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 100,
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "block_unix_time",
+              "enum": [
+                "block_unix_time",
+                "block_number"
+              ]
+            }
+          },
+          {
+            "name": "sort_type",
+            "description": "Specify the sort order.",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "desc"
+              ],
+              "default": "desc"
+            }
+          },
+          {
+            "name": "tx_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "swap",
+                "buy",
+                "sell",
+                "add",
+                "remove",
+                "all"
+              ],
+              "default": "swap"
+            }
+          },
+          {
+            "name": "source",
+            "description": "Source of the liquidity (AMMs). Only support solana.",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "raydium",
+                "raydium_clamm",
+                "raydium_cp",
+                "orca",
+                "lifinity",
+                "fluxbeam",
+                "saber",
+                "phoenix",
+                "bonkswap",
+                "pump_dot_fun",
+                "meteora_dlmm"
+              ]
+            },
+            "examples": {
+              "solana": {
+                "value": "raydium"
+              }
+            }
+          },
+          {
+            "name": "owner",
+            "description": "The address of the wallet.",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "solana": {
+                "value": "ob2htHLoCu2P6tX7RrNVtiG1mYTas8NGJEVLaFEUngk"
+              },
+              "ethereum": {
+                "value": "0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce"
+              }
+            }
+          },
+          {
+            "name": "pool_id",
+            "description": "The address of the liquidity pool.",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "solana": {
+                "value": "3nMFwZXwY1s1M5s8vYAHqd4wGs4iSxXE4LRoUMMYqEgF"
+              },
+              "ethereum": {
+                "value": "0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce"
+              }
+            }
+          },
+          {
+            "name": "before_time",
+            "description": "Specify the time seeked before using unix timestamps in seconds",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000000000
+            },
+            "example": 1741531133
+          },
+          {
+            "name": "after_time",
+            "description": "Specify the time seeked after using unix timestamps in seconds",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000000000
+            },
+            "example": 1741444733
+          },
+          {
+            "name": "before_block_number",
+            "description": "Specify the upper bound of block_number for the filter range, excluding values equal to before_block_number.",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "example": 1000000
+          },
+          {
+            "name": "after_block_number",
+            "description": "Specify the lower bound of block_number for the filter range, excluding values equal to after_block_number.",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "example": 1000000
+          },
+          {
+            "name": "ui_amount_mode",
+            "description": "Indicate whether to use the scaled amount for scaled ui amount tokens. Only support solana",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "raw",
+                "scaled"
+              ],
+              "default": "scaled"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "JSON object containing transactions of a token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "items",
+                        "hasNext"
+                      ],
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        },
+                        "hasNext": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  },
+                  "x-readme-ref-name": "TraversableArrayOfObjectResponseType"
+                },
+                "examples": {
+                  "TokenTxsSwap": {
+                    "value": {
+                      "data": {
+                        "items": [
+                          {
+                            "tx_type": "buy",
+                            "tx_hash": "3fqsirN8vbhBLHS2cVAaCXTdsCcCua75LgcBX6Z2G2yupM9cDEsmo2TP5AhXvEUBZ91xyy3KWiuDdHxoFVnp1R88",
+                            "ins_index": 2,
+                            "inner_ins_index": 0,
+                            "block_unix_time": 1740380278,
+                            "block_number": 322728531,
+                            "volume_usd": 0.0005729458359923133,
+                            "volume": 1733.23946,
+                            "owner": "8bP4FJNXwN5Q4a6EybtHwsiAnxFFWb93sY38mYdo6Pr2",
+                            "signers": [
+                              "8bP4FJNXwN5Q4a6EybtHwsiAnxFFWb93sY38mYdo6Pr2"
+                            ],
+                            "source": "raydium",
+                            "side": "buy",
+                            "alias": null,
+                            "price_pair": 486318591.4702581,
+                            "from": {
+                              "symbol": "PEPEAI",
+                              "address": "7nM97F8takLArrKLJdT62L54jTtX1e7h7qPSjtBrsMQA",
+                              "decimals": 6,
+                              "price": 3.5071289483955604e-7,
+                              "amount": "1733239460",
+                              "ui_amount": 1733.23946,
+                              "ui_change_amount": -1733.23946
+                            },
+                            "to": {
+                              "symbol": "SOL",
+                              "address": "So11111111111111111111111111111111111111112",
+                              "decimals": 9,
+                              "price": 160.7592132413898,
+                              "amount": "3564",
+                              "ui_amount": 0.000003564,
+                              "ui_change_amount": 0.000003564
+                            },
+                            "pool_id": "8aTXVUjPcUSwSLAbUegaKTQdB6SaNosSKQkURvpbLCNC"
+                          }
+                        ],
+                        "has_next": true
+                      },
+                      "success": true
+                    }
+                  },
+                  "TokenTxsBuy": {
+                    "value": {
+                      "data": {
+                        "items": [
+                          {
+                            "tx_type": "buy",
+                            "tx_hash": "3fqsirN8vbhBLHS2cVAaCXTdsCcCua75LgcBX6Z2G2yupM9cDEsmo2TP5AhXvEUBZ91xyy3KWiuDdHxoFVnp1R88",
+                            "ins_index": 2,
+                            "inner_ins_index": 0,
+                            "block_unix_time": 1740380278,
+                            "block_number": 322728531,
+                            "volume_usd": 0.0005729458359923133,
+                            "volume": 1733.23946,
+                            "owner": "8bP4FJNXwN5Q4a6EybtHwsiAnxFFWb93sY38mYdo6Pr2",
+                            "signers": [
+                              "8bP4FJNXwN5Q4a6EybtHwsiAnxFFWb93sY38mYdo6Pr2"
+                            ],
+                            "source": "raydium",
+                            "side": "buy",
+                            "alias": null,
+                            "price_pair": 486318591.4702581,
+                            "from": {
+                              "symbol": "PEPEAI",
+                              "address": "7nM97F8takLArrKLJdT62L54jTtX1e7h7qPSjtBrsMQA",
+                              "decimals": 6,
+                              "price": 3.5071289483955604e-7,
+                              "amount": "1733239460",
+                              "ui_amount": 1733.23946,
+                              "ui_change_amount": -1733.23946
+                            },
+                            "to": {
+                              "symbol": "SOL",
+                              "address": "So11111111111111111111111111111111111111112",
+                              "decimals": 9,
+                              "price": 160.7592132413898,
+                              "amount": "3564",
+                              "ui_amount": 0.000003564,
+                              "ui_change_amount": 0.000003564
+                            },
+                            "pool_id": "8aTXVUjPcUSwSLAbUegaKTQdB6SaNosSKQkURvpbLCNC"
+                          }
+                        ],
+                        "has_next": true
+                      },
+                      "success": true
+                    }
+                  },
+                  "TokenTxsSell": {
+                    "value": {
+                      "data": {
+                        "items": [
+                          {
+                            "tx_type": "sell",
+                            "tx_hash": "MCUsTrq9kxxLncqYLPEEBBhnB6qQ8xzpFQ61v9WDpHuLWhKhpPk3Y72KDB8ZaYFAF4sQ1ePmMpeyv8XajRhHGgL",
+                            "ins_index": 2,
+                            "inner_ins_index": 0,
+                            "block_unix_time": 1741033247,
+                            "block_number": 324378317,
+                            "volume_usd": 2.1354753332522916,
+                            "volume": 0.01491951,
+                            "owner": "DYQjtsirB7yK78ivZRa8xMvAjmGo2zqsBqmW1Aek67h5",
+                            "signers": [
+                              "DYQjtsirB7yK78ivZRa8xMvAjmGo2zqsBqmW1Aek67h5"
+                            ],
+                            "source": "raydium_cp",
+                            "side": "sell",
+                            "alias": null,
+                            "price_pair": 253778.18630672188,
+                            "from": {
+                              "symbol": "SOL",
+                              "address": "So11111111111111111111111111111111111111112",
+                              "decimals": 9,
+                              "price": 143.13307429347824,
+                              "amount": 14919510,
+                              "ui_amount": 0.01491951,
+                              "ui_change_amount": -0.01491951
+                            },
+                            "to": {
+                              "symbol": "TRM",
+                              "address": "E8ks5e8tegXXR2w4Rr2Bd4mvKEwfwdmEVKUjc4iEusdt",
+                              "decimals": 9,
+                              "price": 0.0005936932412742374,
+                              "amount": 3786246188385,
+                              "ui_amount": 3786.246188385,
+                              "ui_change_amount": 3786.246188385
+                            },
+                            "pool_id": "8HiHe9KtMQhjXNKpcEoLRRfn3xSU8TUbAi2xCR5QJWCc"
+                          }
+                        ],
+                        "has_next": true
+                      },
+                      "success": true
+                    }
+                  },
+                  "TokenTxsAddLiquid": {
+                    "value": {
+                      "data": {
+                        "items": [
+                          {
+                            "tx_type": "add",
+                            "tx_hash": "4YQCb9m5RCTKVqrXVyBV67wQzn9gqJLy3f9UJY6MaeJFmFhMHqVtmru52iHt77PSFmBg7G3HbA8Lv9u1Urpr4jis",
+                            "ins_index": 2,
+                            "inner_ins_index": 0,
+                            "block_unix_time": 1740380441,
+                            "block_number": 322728946,
+                            "volume_usd": 0,
+                            "owner": "6rugaR3NysRzG42PDmJGMGDegzVALkXTSSEefQmPz17P",
+                            "signers": [
+                              "6rugaR3NysRzG42PDmJGMGDegzVALkXTSSEefQmPz17P"
+                            ],
+                            "source": "pump_dot_fun",
+                            "alias": null,
+                            "pool_id": "8Wp84g9RsXzJAj1ScEeWb3oynRXjGKPyGPwXrua5gpEV",
+                            "tokens": [
+                              {
+                                "address": "9gNot3AX9Q5efNAMLEhaNwnxDWLV3jfUNHqyQTmdpump",
+                                "decimals": 6,
+                                "amount": "1000000000000000",
+                                "ui_amount": 1000000000
+                              },
+                              {
+                                "symbol": "SOL",
+                                "address": "So11111111111111111111111111111111111111112",
+                                "decimals": 9,
+                                "amount": 0,
+                                "ui_amount": 0
+                              }
+                            ]
+                          }
+                        ],
+                        "has_next": true
+                      },
+                      "success": true
+                    }
+                  },
+                  "TokenTxsRemoveLiquid": {
+                    "value": {
+                      "data": {
+                        "items": [
+                          {
+                            "tx_type": "remove",
+                            "tx_hash": "44xsqnqTgUwRyQrzjxKtj81Y1ETcdS8DqWMbjWkgfBCLSftQZHx6d4kxYLNAyCK9zf5WhE4aaWCFbaPwuz5YL1Fw",
+                            "ins_index": 2,
+                            "inner_ins_index": 0,
+                            "block_unix_time": 1741033233,
+                            "block_number": 324378282,
+                            "volume_usd": 2319997.207389228,
+                            "owner": "DhwspzurnruXtQ7YLQWx9g3fm9YmXW8KKYbFo1jMZgMR",
+                            "signers": [
+                              "DhwspzurnruXtQ7YLQWx9g3fm9YmXW8KKYbFo1jMZgMR"
+                            ],
+                            "source": "raydium_cp",
+                            "alias": null,
+                            "pool_id": "44GB8HbKnWMH6qrVTtrj37tUrAqgKzcxk5BDj3boHjJF",
+                            "tokens": [
+                              {
+                                "symbol": "SOL",
+                                "address": "So11111111111111111111111111111111111111112",
+                                "decimals": 9,
+                                "amount": 313635269787,
+                                "ui_amount": 313.635269787
+                              },
+                              {
+                                "symbol": "EYE",
+                                "address": "2WwMDUiB3RGoDQTxivLYRAo1tqGiNcNUZNkGLmytTEYE",
+                                "decimals": 6,
+                                "amount": 2678077330656,
+                                "ui_amount": 2678077.330656
+                              }
+                            ]
+                          }
+                        ],
+                        "has_next": true
+                      },
+                      "success": true
+                    }
+                  },
+                  "SolanaScaledUIAmount": {
+                    "value": {
+                      "success": true,
+                      "data": {
+                        "items": [
+                          {
+                            "tx_type": "buy",
+                            "tx_hash": "351zF2LEwyW9izUT9WeKEL4yr3Ej4fjwDgbuijWSMTsCZoXHVverNwUEh4YjggAcYAP8j2cv1BW9j2CFNWbXUGSh",
+                            "ins_index": 2,
+                            "inner_ins_index": null,
+                            "block_unix_time": 1754884657,
+                            "block_number": 359261557,
+                            "volume_usd": 37.190281762690454,
+                            "volume": 0.200754834,
+                            "owner": "2s44dURNXwC65t7t9XSZfRWA9eyXJDfWTPHDv8jbDKNp",
+                            "signers": [
+                              "2s44dURNXwC65t7t9XSZfRWA9eyXJDfWTPHDv8jbDKNp"
+                            ],
+                            "source": "pump_amm",
+                            "interacted_program_id": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+                            "side": "buy",
+                            "alias": null,
+                            "price_pair": 6458965.17052237,
+                            "from": {
+                              "symbol": "ZUMI",
+                              "address": "H5UjPsXoxaJAkAcpkfs7Fds3T6oypK7BwLgTFUtTs6vy",
+                              "decimals": 6,
+                              "price": 0.000028681411107415812,
+                              "amount": "1296668480620",
+                              "ui_amount": 1296668.48062,
+                              "ui_change_amount": -1296668.48062,
+                              "is_scaled_ui_token": false,
+                              "multiplier": null
+                            },
+                            "to": {
+                              "symbol": "SOL",
+                              "address": "So11111111111111111111111111111111111111112",
+                              "decimals": 9,
+                              "price": 185.25223538423216,
+                              "amount": "200754834",
+                              "ui_amount": 0.200754834,
+                              "ui_change_amount": 0.200754834,
+                              "is_scaled_ui_token": false,
+                              "multiplier": null
+                            },
+                            "pool_id": "D45QQMsxGhohYXGZKDJEowMv2HArrKAsw5V3JnyDZWeS"
+                          }
+                        ],
+                        "hasNext": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Bad request"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized. API key is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Unauthorized"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden. Request is blacklisted or not whitelisted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Access Denied"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests. Rate limit reached",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Too many requests"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Internal Server Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-defi-v3-token-txs"
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-KEY",
+        "description": "API key for authentication"
+      }
+    }
+  },
+  "security": [
+    {
+      "apiKeyAuth": []
+    }
+  ],
+  "x-extras": {
+    "websocket": {
+      "ohlcv": {
+        "summary": "Price (Token/Pairs)",
+        "description": "Receive real-time updates of candles for tokens or token pairs.",
+        "operationId": "subscribe-price"
+      },
+      "txs": {
+        "summary": "Transactions",
+        "description": "Receive real-time updates of token transactions. ",
+        "operationId": "subscribe_txs"
+      },
+      "base_quote_price": {
+        "summary": "Base/Quote Price",
+        "description": "Receive real-time updates of candles for any token pairs without needing to input a specific pair address.",
+        "operationId": "subscribe_base_quote_price"
+      },
+      "token_new_listing": {
+        "summary": "New Token Listings",
+        "description": "Receive real-time updates of newly listed tokens.",
+        "operationId": "subscribe_token_new_listing"
+      },
+      "new_pair": {
+        "summary": "New Trading Pairs",
+        "description": "Receive real-time updates of newly traded pairs.",
+        "operationId": "subscribe_new_pair"
+      },
+      "large_trade_txs": {
+        "summary": "Large Trade Transactions",
+        "description": "Receive real-time updates for for large trade transactions exceeding a specified threshold.",
+        "operationId": "subscribe_large_trade_txs"
+      },
+      "wallet_txs": {
+        "summary": "Wallet Transactions",
+        "description": "Receive real-time transaction updates for specific wallet addresses.",
+        "operationId": "subscribe_wallet_txs"
+      }
+    },
+    "ranks": [
+      "/defi/token_overview",
+      "/defi/multi_price",
+      "/defi/historical_price_unix",
+      "/defi/ohlcv",
+      "/defi/ohlcv/base_quote",
+      "/defi/v3/token/trade-data/multiple",
+      "/defi/price",
+      "/defi/token_security",
+      "/defi/history_price",
+      "/defi/v3/token/market-data",
+      "/defi/token_creation_info",
+      "/defi/v3/token/trade-data/single",
+      "/defi/txs/token",
+      "/defi/v3/token/holder",
+      "/v1/wallet/token_list",
+      "/defi/v2/markets",
+      "/defi/token_trending",
+      "/defi/tokenlist",
+      "/defi/v3/token/market-data/multiple",
+      "/defi/ohlcv/pair",
+      "/defi/txs/pair",
+      "/defi/price_volume/multi",
+      "/defi/txs/token/seek_by_time",
+      "/defi/v3/token/meta-data/single",
+      "/v1/wallet/tx_list",
+      "/defi/price_volume/single",
+      "/defi/v3/search",
+      "/defi/v3/pair/overview/single",
+      "/defi/v3/token/meta-data/multiple",
+      "/defi/v2/tokens/new_listing",
+      "/defi/v3/token/txs",
+      "/defi/v2/tokens/top_traders",
+      "/defi/v3/token/list/scroll",
+      "/v1/wallet/token_balance",
+      "/defi/v3/token/list",
+      "/defi/v3/pair/overview/multiple",
+      "/trader/txs/seek_by_time",
+      "/trader/gainers-losers",
+      "/defi/v3/txs",
+      "/defi/v3/token/mint-burn-txs",
+      "/defi/txs/pair/seek_by_time",
+      "/defi/networks",
+      "/defi/v3/all-time/trades/multiple",
+      "/defi/v3/all-time/trades/single",
+      "/defi/v3/txs/latest-block",
+      "/v1/wallet/list_supported_chain"
+    ]
+  },
+  "x-samples-languages": [
+    "shell",
+    "python",
+    "javascript",
+    "go"
+  ]
+}
+```

@@ -1,0 +1,527 @@
+# Pair - Pair Overview (Single)
+
+Retrieve stats of a specified pair.
+
+<Tabs>
+  <Tab title="Accessibility">
+    * Standard
+    * Lite
+    * Starter
+    * Premium
+    * Business
+    * Enterprise
+  </Tab>
+
+  <Tab title="Chain Supported">
+    * Solana
+  </Tab>
+</Tabs>
+
+<Accordion title="Ideas 💡" icon="fa-info-circle">
+  * Retrieves detailed overview of a **single V3 liquidity pool** (Uniswap V3, Raydium CLMM, etc).
+  * Includes liquidity, volume, fee APR — ideal for monitoring pool health and performance.
+  * Great for building V3-specific dashboards, yield trackers, or LP analytics tools.
+  * Useful to assess pool competitiveness before adding liquidity or making trades.
+</Accordion>
+
+# OpenAPI definition
+
+```json
+{
+  "openapi": "3.1.0",
+  "info": {
+    "version": "1.1.0",
+    "title": "Birdeye Data Services APIs",
+    "description": "To utilize the Birdeye Data Services APIs, an API key is required for authentication. You can obtain an API key by signing up for a bds.birdeye.so account and generating an API key in your account settings. Include this API key in the headers of your API requests for authentication.\n\nHere's a step-by-step guide on how to obtain an API key: [Birdeye Data Services Authentication and API Keys](https://docs.birdeye.so/docs/authentication-api-keys)"
+  },
+  "servers": [
+    {
+      "url": "https://public-api.birdeye.so"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Stats"
+    }
+  ],
+  "paths": {
+    "/defi/v3/pair/overview/single": {
+      "get": {
+        "tags": [
+          "Stats"
+        ],
+        "summary": "Pair - Pair Overview (Single)",
+        "description": "Retrieve stats of a specified pair.",
+        "parameters": [
+          {
+            "name": "x-chain",
+            "description": "SVM networks only.",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "solana",
+                "fogo"
+              ],
+              "default": "solana"
+            }
+          },
+          {
+            "name": "address",
+            "description": "The address of a pair contract",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "solana": {
+                "value": "4DoNfFBfF7UokCC2FQzriy7yHK6DY6NVdYpuekQ5pRgg"
+              },
+              "ethereum": {
+                "value": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640"
+              }
+            }
+          },
+          {
+            "name": "ui_amount_mode",
+            "description": "Indicate whether to use the scaled amount for scaled ui amount tokens. Only support solana",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "raw",
+                "scaled"
+              ],
+              "default": "scaled"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "JSON object containing pair(market) overview data of a specific pair",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object"
+                    }
+                  },
+                  "x-readme-ref-name": "CommonResponseType"
+                },
+                "examples": {
+                  "SolanaScaledUIAmount": {
+                    "value": {
+                      "success": true,
+                      "data": {
+                        "address": "4DoNfFBfF7UokCC2FQzriy7yHK6DY6NVdYpuekQ5pRgg",
+                        "base": {
+                          "address": "So11111111111111111111111111111111111111112",
+                          "decimals": 9,
+                          "icon": "https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/So11111111111111111111111111111111111111112/logo.png",
+                          "symbol": "SOL",
+                          "is_scaled_ui_token": false,
+                          "multiplier": 1
+                        },
+                        "created_at": "2023-02-28T03:00:02.253Z",
+                        "name": "SOL-USDC",
+                        "quote": {
+                          "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                          "decimals": 6,
+                          "icon": "https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/logo.png",
+                          "symbol": "USDC",
+                          "is_scaled_ui_token": false,
+                          "multiplier": 1
+                        },
+                        "source": "Phoenix",
+                        "liquidity": 2798754.646440928,
+                        "liquidity_change_percentage_24h": null,
+                        "price": 185.2259461756374,
+                        "trade_24h": 1088,
+                        "trade_24h_change_percent": -16.628352490421456,
+                        "trade_history_24h": 1305,
+                        "unique_wallet_24h": 183,
+                        "unique_wallet_24h_change_percent": -39.40397350993378,
+                        "volume_24h": 3960934.260889339,
+                        "volume_24h_base": 21735.928,
+                        "volume_24h_change_percentage_24h": null,
+                        "volume_24h_quote": 3961073.7718080003,
+                        "volume_12h": 2371020.4454601924,
+                        "volume_12h_base": 12961.386,
+                        "volume_12h_quote": 2371101.2224080004,
+                        "volume_1h": 167126.90920284906,
+                        "volume_1h_base": 902.8530000000001,
+                        "volume_1h_quote": 167127.603103,
+                        "volume_2h": 528203.5824244855,
+                        "volume_2h_base": 2859.9010000000003,
+                        "volume_2h_quote": 528219.775809,
+                        "volume_30m": 111882.67078251604,
+                        "volume_30m_base": 604.808,
+                        "volume_30m_quote": 111883.36210299999,
+                        "volume_4h": 848002.9830474032,
+                        "volume_4h_base": 4613.238,
+                        "volume_4h_quote": 848022.866258,
+                        "volume_8h": 2042469.7997546664,
+                        "volume_8h_base": 11160.507,
+                        "volume_8h_quote": 2042534.6387080003,
+                        "trade_12h": 531,
+                        "trade_12h_change_percent": -4.838709677419355,
+                        "trade_1h": 33,
+                        "trade_1h_change_percent": -62.06896551724138,
+                        "trade_2h": 120,
+                        "trade_2h_change_percent": 118.18181818181819,
+                        "trade_30m": 9,
+                        "trade_30m_change_percent": -60.86956521739131,
+                        "trade_4h": 175,
+                        "trade_4h_change_percent": -16.666666666666664,
+                        "trade_8h": 385,
+                        "trade_8h_change_percent": 41.02564102564102,
+                        "trade_history_12h": 558,
+                        "trade_history_1h": 87,
+                        "trade_history_2h": 55,
+                        "trade_history_30m": 23,
+                        "trade_history_4h": 210,
+                        "trade_history_8h": 273,
+                        "unique_wallet_12h": 112,
+                        "unique_wallet_12h_change_percent": 19.148936170212767,
+                        "unique_wallet_1h": 14,
+                        "unique_wallet_1h_change_percent": -44,
+                        "unique_wallet_2h": 30,
+                        "unique_wallet_2h_change_percent": 57.89473684210527,
+                        "unique_wallet_30m": 4,
+                        "unique_wallet_30m_change_percent": -66.66666666666666,
+                        "unique_wallet_4h": 39,
+                        "unique_wallet_4h_change_percent": -29.09090909090909,
+                        "unique_wallet_8h": 83,
+                        "unique_wallet_8h_change_percent": 29.6875
+                      }
+                    }
+                  },
+                  "SinglePairOverview": {
+                    "value": {
+                      "data": {
+                        "address": "4DoNfFBfF7UokCC2FQzriy7yHK6DY6NVdYpuekQ5pRgg",
+                        "base": {
+                          "address": "So11111111111111111111111111111111111111112",
+                          "decimals": 9,
+                          "icon": "https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/So11111111111111111111111111111111111111112/logo.png",
+                          "symbol": "SOL"
+                        },
+                        "created_at": "2023-02-28T03:00:02.253Z",
+                        "name": "SOL-USDC",
+                        "quote": {
+                          "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                          "decimals": 6,
+                          "icon": "https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/logo.png",
+                          "symbol": "USDC"
+                        },
+                        "source": "Phoenix",
+                        "liquidity": 2919768.9610976744,
+                        "liquidity_change_percentage_24h": null,
+                        "price": 151.59967168674697,
+                        "trade_24h": 16140,
+                        "trade_24h_change_percent": 0.09302325581395349,
+                        "trade_history_24h": 16125,
+                        "unique_wallet_24h": 714,
+                        "unique_wallet_24h_change_percent": -6.052631578947368,
+                        "volume_24h": 19515805.77115872,
+                        "volume_24h_base": 151900.454,
+                        "volume_24h_change_percentage_24h": null,
+                        "volume_24h_quote": 19516364.993035,
+                        "volume_12h": 14684617.063818816,
+                        "volume_12h_base": 113438.48700000001,
+                        "volume_12h_quote": 14684998.902693,
+                        "volume_1h": 1356675.6066384057,
+                        "volume_1h_base": 10327.071000000004,
+                        "volume_1h_quote": 1356683.9284229998,
+                        "volume_2h": 2232212.0021702545,
+                        "volume_2h_base": 16991.945000000003,
+                        "volume_2h_quote": 2232241.2586139995,
+                        "volume_30m": 523655.0599800013,
+                        "volume_30m_base": 3981.183,
+                        "volume_30m_quote": 523662.4028330001,
+                        "volume_4h": 3075106.4318026183,
+                        "volume_4h_base": 23345.053,
+                        "volume_4h_quote": 3075154.5230179993,
+                        "volume_8h": 11272364.380447734,
+                        "volume_8h_base": 86701.32800000001,
+                        "volume_8h_quote": 11272703.083117,
+                        "trade_12h": 9371,
+                        "trade_12h_change_percent": 38.37861783815712,
+                        "trade_1h": 539,
+                        "trade_1h_change_percent": -11.639344262295081,
+                        "trade_2h": 1149,
+                        "trade_2h_change_percent": 7.887323943661972,
+                        "trade_30m": 190,
+                        "trade_30m_change_percent": -45.24495677233429,
+                        "trade_4h": 2217,
+                        "trade_4h_change_percent": -46.01899196493791,
+                        "trade_8h": 6305,
+                        "trade_8h_change_percent": 25.273196900456984,
+                        "trade_history_12h": 6772,
+                        "trade_history_1h": 610,
+                        "trade_history_2h": 1065,
+                        "trade_history_30m": 347,
+                        "trade_history_4h": 4107,
+                        "trade_history_8h": 5033,
+                        "unique_wallet_12h": 446,
+                        "unique_wallet_12h_change_percent": 20.54054054054054,
+                        "unique_wallet_1h": 38,
+                        "unique_wallet_1h_change_percent": -47.94520547945205,
+                        "unique_wallet_2h": 94,
+                        "unique_wallet_2h_change_percent": -21.666666666666668,
+                        "unique_wallet_30m": 15,
+                        "unique_wallet_30m_change_percent": -54.54545454545454,
+                        "unique_wallet_4h": 180,
+                        "unique_wallet_4h_change_percent": -38.56655290102389,
+                        "unique_wallet_8h": 386,
+                        "unique_wallet_8h_change_percent": 83.80952380952381
+                      },
+                      "success": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Bad request"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized. API key is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Unauthorized"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden. Request is blacklisted or not whitelisted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Access Denied"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests. Rate limit reached",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Too many requests"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Internal Server Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-defi-v3-pair-overview-single"
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-KEY",
+        "description": "API key for authentication"
+      }
+    }
+  },
+  "security": [
+    {
+      "apiKeyAuth": []
+    }
+  ],
+  "x-extras": {
+    "websocket": {
+      "ohlcv": {
+        "summary": "Price (Token/Pairs)",
+        "description": "Receive real-time updates of candles for tokens or token pairs.",
+        "operationId": "subscribe-price"
+      },
+      "txs": {
+        "summary": "Transactions",
+        "description": "Receive real-time updates of token transactions. ",
+        "operationId": "subscribe_txs"
+      },
+      "base_quote_price": {
+        "summary": "Base/Quote Price",
+        "description": "Receive real-time updates of candles for any token pairs without needing to input a specific pair address.",
+        "operationId": "subscribe_base_quote_price"
+      },
+      "token_new_listing": {
+        "summary": "New Token Listings",
+        "description": "Receive real-time updates of newly listed tokens.",
+        "operationId": "subscribe_token_new_listing"
+      },
+      "new_pair": {
+        "summary": "New Trading Pairs",
+        "description": "Receive real-time updates of newly traded pairs.",
+        "operationId": "subscribe_new_pair"
+      },
+      "large_trade_txs": {
+        "summary": "Large Trade Transactions",
+        "description": "Receive real-time updates for for large trade transactions exceeding a specified threshold.",
+        "operationId": "subscribe_large_trade_txs"
+      },
+      "wallet_txs": {
+        "summary": "Wallet Transactions",
+        "description": "Receive real-time transaction updates for specific wallet addresses.",
+        "operationId": "subscribe_wallet_txs"
+      }
+    },
+    "ranks": [
+      "/defi/token_overview",
+      "/defi/multi_price",
+      "/defi/historical_price_unix",
+      "/defi/ohlcv",
+      "/defi/ohlcv/base_quote",
+      "/defi/v3/token/trade-data/multiple",
+      "/defi/price",
+      "/defi/token_security",
+      "/defi/history_price",
+      "/defi/v3/token/market-data",
+      "/defi/token_creation_info",
+      "/defi/v3/token/trade-data/single",
+      "/defi/txs/token",
+      "/defi/v3/token/holder",
+      "/v1/wallet/token_list",
+      "/defi/v2/markets",
+      "/defi/token_trending",
+      "/defi/tokenlist",
+      "/defi/v3/token/market-data/multiple",
+      "/defi/ohlcv/pair",
+      "/defi/txs/pair",
+      "/defi/price_volume/multi",
+      "/defi/txs/token/seek_by_time",
+      "/defi/v3/token/meta-data/single",
+      "/v1/wallet/tx_list",
+      "/defi/price_volume/single",
+      "/defi/v3/search",
+      "/defi/v3/pair/overview/single",
+      "/defi/v3/token/meta-data/multiple",
+      "/defi/v2/tokens/new_listing",
+      "/defi/v3/token/txs",
+      "/defi/v2/tokens/top_traders",
+      "/defi/v3/token/list/scroll",
+      "/v1/wallet/token_balance",
+      "/defi/v3/token/list",
+      "/defi/v3/pair/overview/multiple",
+      "/trader/txs/seek_by_time",
+      "/trader/gainers-losers",
+      "/defi/v3/txs",
+      "/defi/v3/token/mint-burn-txs",
+      "/defi/txs/pair/seek_by_time",
+      "/defi/networks",
+      "/defi/v3/all-time/trades/multiple",
+      "/defi/v3/all-time/trades/single",
+      "/defi/v3/txs/latest-block",
+      "/v1/wallet/list_supported_chain"
+    ]
+  },
+  "x-samples-languages": [
+    "shell",
+    "python",
+    "javascript",
+    "go"
+  ]
+}
+```

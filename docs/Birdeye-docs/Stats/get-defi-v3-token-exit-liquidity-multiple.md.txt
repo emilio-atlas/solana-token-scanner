@@ -1,0 +1,474 @@
+# Token - Liquidity (Multiple)
+
+Provides multiple tokens' liquidity value based on USD, native tokens, and other high-liquidity assets to confirm on-chain pools have real liquidity prior to user trades. Maximum 50 addresses.
+
+<Tabs>
+  <Tab title="Usage Note">
+    * Always use the checksum contract address on supported chains.
+    * Response may be `null` or missing data if the token is unknown or unsupported.
+    * Cache or throttle requests to avoid hitting rate limits.
+  </Tab>
+
+  <Tab title="Accessibility">
+    * Business
+    * Enterprise
+  </Tab>
+
+  <Tab title="Chain Supported">
+    **Base ⛓️**
+  </Tab>
+</Tabs>
+
+# OpenAPI definition
+
+```json
+{
+  "openapi": "3.1.0",
+  "info": {
+    "version": "1.1.0",
+    "title": "Birdeye Data Services APIs",
+    "description": "To utilize the Birdeye Data Services APIs, an API key is required for authentication. You can obtain an API key by signing up for a bds.birdeye.so account and generating an API key in your account settings. Include this API key in the headers of your API requests for authentication.\n\nHere's a step-by-step guide on how to obtain an API key: [Birdeye Data Services Authentication and API Keys](https://docs.birdeye.so/docs/authentication-api-keys)"
+  },
+  "servers": [
+    {
+      "url": "https://public-api.birdeye.so"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Stats"
+    }
+  ],
+  "paths": {
+    "/defi/v3/token/exit-liquidity/multiple": {
+      "get": {
+        "tags": [
+          "Stats"
+        ],
+        "summary": "Token - Liquidity (Multiple)",
+        "description": "Provides multiple tokens' liquidity value based on USD, native tokens, and other high-liquidity assets to confirm on-chain pools have real liquidity prior to user trades. Maximum 50 addresses.",
+        "parameters": [
+          {
+            "name": "x-chain",
+            "description": "Base network only.",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "base"
+              ],
+              "default": "base"
+            }
+          },
+          {
+            "name": "list_address",
+            "description": "A list of token addresses in string separated by commas (,)",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "solana": {
+                "value": "So11111111111111111111111111111111111111112,mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So,EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+              },
+              "ethereum": {
+                "value": "0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce,0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+              },
+              "solana_scaled_ui": {
+                "value": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh,Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg,XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "items"
+                      ],
+                      "properties": {
+                        "items": {
+                          "description": "A list of objects containing token exit liquidity data",
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "token",
+                              "exit_liquidity",
+                              "liquidity",
+                              "price",
+                              "currency",
+                              "address",
+                              "name",
+                              "symbol",
+                              "decimals",
+                              "extensions",
+                              "logo_uri"
+                            ],
+                            "properties": {
+                              "token": {
+                                "type": "string"
+                              },
+                              "exit_liquidity": {
+                                "type": "number"
+                              },
+                              "liquidity": {
+                                "type": "number"
+                              },
+                              "price": {
+                                "type": "object",
+                                "required": [
+                                  "value",
+                                  "update_unix_time",
+                                  "update_human_time",
+                                  "update_in_slot"
+                                ],
+                                "properties": {
+                                  "value": {
+                                    "type": "number"
+                                  },
+                                  "update_unix_time": {
+                                    "type": "integer"
+                                  },
+                                  "update_human_time": {
+                                    "type": "string"
+                                  },
+                                  "update_in_slot": {
+                                    "type": "integer"
+                                  }
+                                }
+                              },
+                              "currency": {
+                                "type": "string"
+                              },
+                              "address": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "symbol": {
+                                "type": "string"
+                              },
+                              "decimals": {
+                                "type": "string"
+                              },
+                              "extensions": {
+                                "type": "object"
+                              },
+                              "logo_uri": {
+                                "type": "string"
+                              }
+                            },
+                            "x-readme-ref-name": "DefiTokenExitLiquidityObject"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "x-readme-ref-name": "DefiTokenExitLiquidityMultipleResponse"
+                },
+                "examples": {
+                  "TokenMarketDataMultiple": {
+                    "value": {
+                      "data": {
+                        "items": [
+                          {
+                            "token": "0x60a3E35Cc302bFA44Cb288Bc5a4F316Fdb1adb42",
+                            "exit_liquidity": 6719817.16468568,
+                            "liquidity": 10277766.97799163,
+                            "price": {
+                              "value": 1.1516170107394188,
+                              "update_unix_time": 1750385591,
+                              "update_human_time": "2025-06-20T02:13:11",
+                              "update_in_slot": 31798122
+                            },
+                            "currency": "USD",
+                            "address": "0x60a3E35Cc302bFA44Cb288Bc5a4F316Fdb1adb42",
+                            "name": "EURC",
+                            "symbol": "EURC",
+                            "decimals": 6,
+                            "extensions": {
+                              "twitter": "https://twitter.com/circlepay",
+                              "website": "https://www.circle.com",
+                              "telegram": null
+                            },
+                            "logo_uri": "https://coin-images.coingecko.com/coins/images/26045/small/euro.png?1696525125"
+                          },
+                          {
+                            "token": "0xD7eA1d4d2528fc6Ff010006694C3489f386e2532",
+                            "exit_liquidity": 162397.14079820755,
+                            "liquidity": 324794.2815964151,
+                            "price": {
+                              "value": 0.0016673684083016622,
+                              "update_unix_time": 1750385591,
+                              "update_human_time": "2025-06-20T02:13:11",
+                              "update_in_slot": 31798122
+                            },
+                            "currency": "USD",
+                            "address": "0xD7eA1d4d2528fc6Ff010006694C3489f386e2532",
+                            "name": "JPmorgan Dollar",
+                            "symbol": "JPMD",
+                            "decimals": 18,
+                            "extensions": {
+                              "twitter": null,
+                              "website": null,
+                              "telegram": null
+                            },
+                            "logo_uri": "https://dd.dexscreener.com/ds-data/tokens/base/0xd7ea1d4d2528fc6ff010006694c3489f386e2532.png?size=xl"
+                          }
+                        ]
+                      },
+                      "success": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Bad request"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized. API key is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Unauthorized"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden. Request is blacklisted or not whitelisted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Access Denied"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests. Rate limit reached",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Too many requests"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Internal Server Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-defi-v3-token-exit-liquidity-multiple"
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-KEY",
+        "description": "API key for authentication"
+      }
+    }
+  },
+  "security": [
+    {
+      "apiKeyAuth": []
+    }
+  ],
+  "x-extras": {
+    "websocket": {
+      "ohlcv": {
+        "summary": "Price (Token/Pairs)",
+        "description": "Receive real-time updates of candles for tokens or token pairs.",
+        "operationId": "subscribe-price"
+      },
+      "txs": {
+        "summary": "Transactions",
+        "description": "Receive real-time updates of token transactions. ",
+        "operationId": "subscribe_txs"
+      },
+      "base_quote_price": {
+        "summary": "Base/Quote Price",
+        "description": "Receive real-time updates of candles for any token pairs without needing to input a specific pair address.",
+        "operationId": "subscribe_base_quote_price"
+      },
+      "token_new_listing": {
+        "summary": "New Token Listings",
+        "description": "Receive real-time updates of newly listed tokens.",
+        "operationId": "subscribe_token_new_listing"
+      },
+      "new_pair": {
+        "summary": "New Trading Pairs",
+        "description": "Receive real-time updates of newly traded pairs.",
+        "operationId": "subscribe_new_pair"
+      },
+      "large_trade_txs": {
+        "summary": "Large Trade Transactions",
+        "description": "Receive real-time updates for for large trade transactions exceeding a specified threshold.",
+        "operationId": "subscribe_large_trade_txs"
+      },
+      "wallet_txs": {
+        "summary": "Wallet Transactions",
+        "description": "Receive real-time transaction updates for specific wallet addresses.",
+        "operationId": "subscribe_wallet_txs"
+      }
+    },
+    "ranks": [
+      "/defi/token_overview",
+      "/defi/multi_price",
+      "/defi/historical_price_unix",
+      "/defi/ohlcv",
+      "/defi/ohlcv/base_quote",
+      "/defi/v3/token/trade-data/multiple",
+      "/defi/price",
+      "/defi/token_security",
+      "/defi/history_price",
+      "/defi/v3/token/market-data",
+      "/defi/token_creation_info",
+      "/defi/v3/token/trade-data/single",
+      "/defi/txs/token",
+      "/defi/v3/token/holder",
+      "/v1/wallet/token_list",
+      "/defi/v2/markets",
+      "/defi/token_trending",
+      "/defi/tokenlist",
+      "/defi/v3/token/market-data/multiple",
+      "/defi/ohlcv/pair",
+      "/defi/txs/pair",
+      "/defi/price_volume/multi",
+      "/defi/txs/token/seek_by_time",
+      "/defi/v3/token/meta-data/single",
+      "/v1/wallet/tx_list",
+      "/defi/price_volume/single",
+      "/defi/v3/search",
+      "/defi/v3/pair/overview/single",
+      "/defi/v3/token/meta-data/multiple",
+      "/defi/v2/tokens/new_listing",
+      "/defi/v3/token/txs",
+      "/defi/v2/tokens/top_traders",
+      "/defi/v3/token/list/scroll",
+      "/v1/wallet/token_balance",
+      "/defi/v3/token/list",
+      "/defi/v3/pair/overview/multiple",
+      "/trader/txs/seek_by_time",
+      "/trader/gainers-losers",
+      "/defi/v3/txs",
+      "/defi/v3/token/mint-burn-txs",
+      "/defi/txs/pair/seek_by_time",
+      "/defi/networks",
+      "/defi/v3/all-time/trades/multiple",
+      "/defi/v3/all-time/trades/single",
+      "/defi/v3/txs/latest-block",
+      "/v1/wallet/list_supported_chain"
+    ]
+  },
+  "x-samples-languages": [
+    "shell",
+    "python",
+    "javascript",
+    "go"
+  ]
+}
+```

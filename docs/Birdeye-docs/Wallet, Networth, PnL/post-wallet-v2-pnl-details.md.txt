@@ -1,0 +1,468 @@
+# Wallet - PnL Details
+
+Retrieve PnL of a wallet broken down to each token
+
+<br />
+
+<Tabs>
+  <Tab title="Usage Note">
+    * Maximum 100 tokens per request
+  </Tab>
+
+  <Tab title="Accessibility">
+    * Lite
+    * Starter
+    * Premium
+    * Business
+    * Enterprise
+  </Tab>
+
+  <Tab title="Chain Supported">
+    **Solana ⛓️ ✨**
+  </Tab>
+</Tabs>
+
+# OpenAPI definition
+
+```json
+{
+  "openapi": "3.1.0",
+  "info": {
+    "version": "1.1.0",
+    "title": "Birdeye Data Services APIs",
+    "description": "To utilize the Birdeye Data Services APIs, an API key is required for authentication. You can obtain an API key by signing up for a bds.birdeye.so account and generating an API key in your account settings. Include this API key in the headers of your API requests for authentication.\n\nHere's a step-by-step guide on how to obtain an API key: [Birdeye Data Services Authentication and API Keys](https://docs.birdeye.so/docs/authentication-api-keys)"
+  },
+  "servers": [
+    {
+      "url": "https://public-api.birdeye.so"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Wallet, Networth & PnL"
+    }
+  ],
+  "paths": {
+    "/wallet/v2/pnl/details": {
+      "post": {
+        "x-metadata": {
+          "released_at": 1762214400,
+          "new": true
+        },
+        "tags": [
+          "Wallet, Networth & PnL"
+        ],
+        "summary": "Wallet - PnL Details",
+        "description": "Retrieve PnL of a wallet broken down to each token",
+        "parameters": [
+          {
+            "name": "x-chain",
+            "description": "Solana network only.",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "solana"
+              ],
+              "default": "solana"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "required": [
+                  "wallet"
+                ],
+                "type": "object",
+                "properties": {
+                  "wallet": {
+                    "type": "string",
+                    "example": "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1"
+                  },
+                  "token_addresses": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "example": [
+                      "2VKDTnMF9hmDfCG4i7yPHsfYzYCRhLwQcgUQPxvvYKnV"
+                    ]
+                  },
+                  "sort_type": {
+                    "type": "string",
+                    "enum": [
+                      "asc",
+                      "desc"
+                    ],
+                    "default": "desc"
+                  },
+                  "sort_by": {
+                    "type": "string",
+                    "enum": [
+                      "last_trade"
+                    ],
+                    "default": "value"
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100,
+                    "default": 10
+                  },
+                  "offset": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000,
+                    "default": 0
+                  }
+                }
+              },
+              "examples": {
+                "solana": {
+                  "value": {
+                    "wallet": "123hJZ8FGVhesDUrv5dCgorewd7KMqBkFhoGdyZNp62D",
+                    "sort_by": "value",
+                    "duration": "7d",
+                    "sort_type": "asc",
+                    "limit": 2,
+                    "token_addresses": [
+                      "2VKDTnMF9hmDfCG4i7yPHsfYzYCRhLwQcgUQPxvvYKnV"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON object containing a wallet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object"
+                    }
+                  },
+                  "x-readme-ref-name": "CommonResponseType"
+                },
+                "examples": {
+                  "Solana": {
+                    "value": {
+                      "data": {
+                        "meta": {
+                          "address": "123hJZ8FGVhesDUrv5dCgorewd7KMqBkFhoGdyZNp62D",
+                          "currency": "usd",
+                          "holding_check": false,
+                          "time": "2025-10-31T08:38:25.295882105Z"
+                        },
+                        "tokens": [
+                          {
+                            "symbol": "G7",
+                            "decimals": 6,
+                            "address": "2VKDTnMF9hmDfCG4i7yPHsfYzYCRhLwQcgUQPxvvYKnV",
+                            "counts": {
+                              "total_buy": 1,
+                              "total_sell": 1,
+                              "total_trade": 2
+                            },
+                            "quantity": {
+                              "total_bought_amount": 6152601.258849,
+                              "total_sold_amount": 6152601.258849,
+                              "holding": 0
+                            },
+                            "cashflow_usd": {
+                              "cost_of_quantity_sold": 9.7233729560565,
+                              "total_invested": 9.7233729560565,
+                              "total_sold": 9.85555342050984,
+                              "current_value": 0
+                            },
+                            "pnl": {
+                              "realized_profit_usd": 0.13218046445334128,
+                              "realized_profit_percent": 1.3594095901773329,
+                              "unrealized_usd": 0,
+                              "unrealized_percent": 0,
+                              "total_usd": 0.13218046445334128,
+                              "total_percent": 1.3594095901773329,
+                              "avg_profit_per_trade_usd": 0.13218046445334128
+                            },
+                            "pricing": {
+                              "current_price": null,
+                              "avg_buy_cost": 0.0000015803678065552884,
+                              "avg_sell_cost": 0.0000016018514780776761
+                            }
+                          }
+                        ],
+                        "summary": {
+                          "unique_tokens": 7,
+                          "counts": {
+                            "total_buy": 19,
+                            "total_sell": 19,
+                            "total_trade": 38,
+                            "total_win": 4,
+                            "total_loss": 1,
+                            "win_rate": 0.5714285714285714
+                          },
+                          "cashflow_usd": {
+                            "total_invested": 424.183016567611,
+                            "total_sold": 555.080692928933,
+                            "current_value": 392.84271337031083
+                          },
+                          "pnl": {
+                            "realized_profit_usd": 130.8976763613221,
+                            "realized_profit_percent": 30.858773512554855,
+                            "unrealized_usd": 0,
+                            "total_usd": 130.8976763613221,
+                            "avg_profit_per_trade_usd": 3.444675693719003
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Bad request"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized. API key is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Unauthorized"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden. Request is blacklisted or not whitelisted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Access Denied"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests. Rate limit reached",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Too many requests"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Internal Server Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "post-wallet-v2-pnl-details"
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-KEY",
+        "description": "API key for authentication"
+      }
+    }
+  },
+  "security": [
+    {
+      "apiKeyAuth": []
+    }
+  ],
+  "x-extras": {
+    "websocket": {
+      "ohlcv": {
+        "summary": "Price (Token/Pairs)",
+        "description": "Receive real-time updates of candles for tokens or token pairs.",
+        "operationId": "subscribe-price"
+      },
+      "txs": {
+        "summary": "Transactions",
+        "description": "Receive real-time updates of token transactions. ",
+        "operationId": "subscribe_txs"
+      },
+      "base_quote_price": {
+        "summary": "Base/Quote Price",
+        "description": "Receive real-time updates of candles for any token pairs without needing to input a specific pair address.",
+        "operationId": "subscribe_base_quote_price"
+      },
+      "token_new_listing": {
+        "summary": "New Token Listings",
+        "description": "Receive real-time updates of newly listed tokens.",
+        "operationId": "subscribe_token_new_listing"
+      },
+      "new_pair": {
+        "summary": "New Trading Pairs",
+        "description": "Receive real-time updates of newly traded pairs.",
+        "operationId": "subscribe_new_pair"
+      },
+      "large_trade_txs": {
+        "summary": "Large Trade Transactions",
+        "description": "Receive real-time updates for for large trade transactions exceeding a specified threshold.",
+        "operationId": "subscribe_large_trade_txs"
+      },
+      "wallet_txs": {
+        "summary": "Wallet Transactions",
+        "description": "Receive real-time transaction updates for specific wallet addresses.",
+        "operationId": "subscribe_wallet_txs"
+      }
+    },
+    "ranks": [
+      "/defi/token_overview",
+      "/defi/multi_price",
+      "/defi/historical_price_unix",
+      "/defi/ohlcv",
+      "/defi/ohlcv/base_quote",
+      "/defi/v3/token/trade-data/multiple",
+      "/defi/price",
+      "/defi/token_security",
+      "/defi/history_price",
+      "/defi/v3/token/market-data",
+      "/defi/token_creation_info",
+      "/defi/v3/token/trade-data/single",
+      "/defi/txs/token",
+      "/defi/v3/token/holder",
+      "/v1/wallet/token_list",
+      "/defi/v2/markets",
+      "/defi/token_trending",
+      "/defi/tokenlist",
+      "/defi/v3/token/market-data/multiple",
+      "/defi/ohlcv/pair",
+      "/defi/txs/pair",
+      "/defi/price_volume/multi",
+      "/defi/txs/token/seek_by_time",
+      "/defi/v3/token/meta-data/single",
+      "/v1/wallet/tx_list",
+      "/defi/price_volume/single",
+      "/defi/v3/search",
+      "/defi/v3/pair/overview/single",
+      "/defi/v3/token/meta-data/multiple",
+      "/defi/v2/tokens/new_listing",
+      "/defi/v3/token/txs",
+      "/defi/v2/tokens/top_traders",
+      "/defi/v3/token/list/scroll",
+      "/v1/wallet/token_balance",
+      "/defi/v3/token/list",
+      "/defi/v3/pair/overview/multiple",
+      "/trader/txs/seek_by_time",
+      "/trader/gainers-losers",
+      "/defi/v3/txs",
+      "/defi/v3/token/mint-burn-txs",
+      "/defi/txs/pair/seek_by_time",
+      "/defi/networks",
+      "/defi/v3/all-time/trades/multiple",
+      "/defi/v3/all-time/trades/single",
+      "/defi/v3/txs/latest-block",
+      "/v1/wallet/list_supported_chain"
+    ]
+  },
+  "x-samples-languages": [
+    "shell",
+    "python",
+    "javascript",
+    "go"
+  ]
+}
+```

@@ -1,0 +1,607 @@
+# Trader - Trades Seek By Time
+
+Retrieve a list of trades of a trader with time bound option.
+
+<Tabs>
+  <Tab title="Accessibility">
+    * Lite
+    * Starter
+    * Premium
+    * Business
+    * Enterprise
+  </Tab>
+
+  <Tab title="Chain Supported">
+    **All chain ⛓️ ✨**
+  </Tab>
+</Tabs>
+
+# OpenAPI definition
+
+```json
+{
+  "openapi": "3.1.0",
+  "info": {
+    "version": "1.1.0",
+    "title": "Birdeye Data Services APIs",
+    "description": "To utilize the Birdeye Data Services APIs, an API key is required for authentication. You can obtain an API key by signing up for a bds.birdeye.so account and generating an API key in your account settings. Include this API key in the headers of your API requests for authentication.\n\nHere's a step-by-step guide on how to obtain an API key: [Birdeye Data Services Authentication and API Keys](https://docs.birdeye.so/docs/authentication-api-keys)"
+  },
+  "servers": [
+    {
+      "url": "https://public-api.birdeye.so"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Transactions"
+    }
+  ],
+  "paths": {
+    "/trader/txs/seek_by_time": {
+      "get": {
+        "tags": [
+          "Transactions"
+        ],
+        "summary": "Trader - Trades Seek By Time",
+        "description": "Retrieve a list of trades of a trader with time bound option.",
+        "parameters": [
+          {
+            "name": "x-chain",
+            "description": "A chain name listed in supported networks.",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "solana",
+                "ethereum",
+                "arbitrum",
+                "avalanche",
+                "bsc",
+                "optimism",
+                "polygon",
+                "base",
+                "zksync",
+                "monad",
+                "sui",
+                "aptos",
+                "fogo",
+                "mantle",
+                "sui"
+              ],
+              "default": "solana"
+            }
+          },
+          {
+            "name": "address",
+            "description": "The address of a trader.",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "solana": {
+                "value": "GBJ4MZe8fqpA6UVgjh19BwJPMb79KDfMv78XnFVxgH2Q"
+              },
+              "ethereum": {
+                "value": "0xE76aDA2ADE5585859789b3500DDE494e5479fb75"
+              }
+            }
+          },
+          {
+            "name": "offset",
+            "description": "Make sure offset + limit <= 10000",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 10000
+            }
+          },
+          {
+            "name": "limit",
+            "description": "Limit the number of records returned.",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 100,
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "tx_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "swap",
+                "add",
+                "remove",
+                "all"
+              ]
+            }
+          },
+          {
+            "name": "before_time",
+            "description": "Specify the time seeked before using unix timestamps in seconds",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000000000
+            },
+            "example": 1741531133
+          },
+          {
+            "name": "after_time",
+            "description": "Specify the time seeked after using unix timestamps in seconds",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000000000
+            },
+            "example": 1741444733
+          },
+          {
+            "name": "ui_amount_mode",
+            "description": "Indicate whether to use the scaled amount for scaled ui amount tokens. Only support solana",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "raw",
+                "scaled"
+              ],
+              "default": "scaled"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "JSON object containing transactions of a trader",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "items",
+                        "hasNext"
+                      ],
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        },
+                        "hasNext": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  },
+                  "x-readme-ref-name": "TraversableArrayOfObjectResponseType"
+                },
+                "examples": {
+                  "SolanaScaledUIAmount": {
+                    "value": {
+                      "success": true,
+                      "data": {
+                        "items": [
+                          {
+                            "quote": {
+                              "symbol": "SOL",
+                              "decimals": 9,
+                              "address": "So11111111111111111111111111111111111111112",
+                              "amount": 8791828613200,
+                              "type": "split",
+                              "type_swap": "to",
+                              "ui_amount": 8791.8286132,
+                              "price": 182.32478738013168,
+                              "nearest_price": 182.32478738013168,
+                              "change_amount": 8791828613200,
+                              "ui_change_amount": 8791.8286132,
+                              "is_scaled_ui_token": false,
+                              "multiplier": null
+                            },
+                            "base": {
+                              "symbol": "BNSOL",
+                              "decimals": 9,
+                              "address": "BNso1VUJnh4zcfpZa6986Ea66P6TCp59hvtNJ8b1X85",
+                              "amount": 8243057055060,
+                              "type": "burn",
+                              "type_swap": "from",
+                              "ui_amount": 8243.05705506,
+                              "price": 195.07266605796318,
+                              "nearest_price": 195.07266605796318,
+                              "change_amount": -8243057055060,
+                              "ui_change_amount": -8243.05705506,
+                              "is_scaled_ui_token": false,
+                              "multiplier": null
+                            },
+                            "base_price": 195.07266605796318,
+                            "quote_price": 182.32478738013168,
+                            "tx_hash": "3tiVFmNkAzesSgJ8RJfRMFSMSTGMbvVd8Qm23uroSCPQFSi6rqhr9tqCCRCu4nZD8u3jLVMcuh3qxmEzFnbS61rF",
+                            "source": "stake_pool",
+                            "block_unix_time": 1754870741,
+                            "tx_type": "swap",
+                            "address": "Hr9pzexrBge3vgmBNRR8u42CNQgBXdHm4UkUN2DH4a7r",
+                            "owner": "GBJ4MZe8fqpA6UVgjh19BwJPMb79KDfMv78XnFVxgH2Q",
+                            "block_number": 359226070,
+                            "volume_usd": 1602968.2825842479,
+                            "volume": 8243.05705506,
+                            "ins_index": 2,
+                            "inner_ins_index": 0,
+                            "signers": [
+                              "GBJ4MZe8fqpA6UVgjh19BwJPMb79KDfMv78XnFVxgH2Q",
+                              "5Z4RXtFUSBzQeptBRxBT4PHFMdMqgTt6YXNwEgngcSQ7"
+                            ],
+                            "interacted_program_id": "bn1dUNRecofQLxcGp895mGmKEVtFLMjdvjxBjFqhFU7"
+                          }
+                        ],
+                        "hasNext": true
+                      }
+                    }
+                  },
+                  "Solana": {
+                    "value": {
+                      "success": true,
+                      "data": {
+                        "items": [
+                          {
+                            "quote": {
+                              "symbol": "SOL",
+                              "decimals": 9,
+                              "address": "So11111111111111111111111111111111111111112",
+                              "amount": 1514222137120,
+                              "type": "transfer",
+                              "type_swap": "from",
+                              "ui_amount": 1514.22213712,
+                              "price": 147.08334361834326,
+                              "nearest_price": 147.08334361834326,
+                              "change_amount": -1514222137120,
+                              "ui_change_amount": -1514.22213712
+                            },
+                            "base": {
+                              "symbol": "BNSOL",
+                              "decimals": 9,
+                              "address": "BNso1VUJnh4zcfpZa6986Ea66P6TCp59hvtNJ8b1X85",
+                              "amount": 1430091473491,
+                              "type": "mintTo",
+                              "type_swap": "to",
+                              "ui_amount": 1430.091473491,
+                              "price": 155.4548663026571,
+                              "nearest_price": 155.4548663026571,
+                              "change_amount": 1430091473491,
+                              "ui_change_amount": 1430.091473491
+                            },
+                            "base_price": 155.4548663026571,
+                            "quote_price": 147.08334361834326,
+                            "tx_hash": "3fXZUQds8F1vCPwCvB8hSNumrzHjTmCgLdmNdqAWTBvrWuJE71XqdLmnK9wkZPahJQdJidadCMjKbXKF7rAAvByt",
+                            "source": "stake_pool",
+                            "block_unix_time": 1750377939,
+                            "tx_type": "swap",
+                            "address": "Hr9pzexrBge3vgmBNRR8u42CNQgBXdHm4UkUN2DH4a7r",
+                            "owner": "GBJ4MZe8fqpA6UVgjh19BwJPMb79KDfMv78XnFVxgH2Q",
+                            "block_number": 347921215,
+                            "volume_usd": 222716.85490852306,
+                            "volume": 1430.091473491,
+                            "ins_index": 1,
+                            "inner_ins_index": 0,
+                            "signers": [
+                              "GBJ4MZe8fqpA6UVgjh19BwJPMb79KDfMv78XnFVxgH2Q"
+                            ],
+                            "interacted_program_id": "bn1dUNRecofQLxcGp895mGmKEVtFLMjdvjxBjFqhFU7"
+                          }
+                        ],
+                        "hasNext": true
+                      }
+                    }
+                  },
+                  "EVM": {
+                    "value": {
+                      "data": {
+                        "items": [
+                          {
+                            "quote": {
+                              "symbol": "USDTB",
+                              "decimals": 18,
+                              "address": "0xC139190F447e929f090Edeb554D95AbB8b18aC1C",
+                              "name": "USDtb",
+                              "amount": 93773757100000000000,
+                              "mint": "0xC139190F447e929f090Edeb554D95AbB8b18aC1C",
+                              "type_swap": "from",
+                              "ui_amount": 93.7737571,
+                              "price": 1.000610301093257,
+                              "nearest_price": 1.0001633146747766,
+                              "change_amount": -93773757100000000000,
+                              "ui_change_amount": -93.7737571
+                            },
+                            "base": {
+                              "symbol": "USDE",
+                              "decimals": 18,
+                              "address": "0x4c9EDD5852cd905f086C759E8383e09bff1E68B3",
+                              "name": "Ethena USDe",
+                              "amount": 93874755715366390000,
+                              "mint": "0x4c9EDD5852cd905f086C759E8383e09bff1E68B3",
+                              "type_swap": "to",
+                              "ui_amount": 93.87475571536639,
+                              "price": 0.9995337576267879,
+                              "nearest_price": 0.9995337576267879,
+                              "change_amount": 93874755715366390000,
+                              "ui_change_amount": 93.87475571536639
+                            },
+                            "base_price": 0.9995337576267879,
+                            "quote_price": 1.000610301093257,
+                            "tx_hash": "0x87a45becbdfae806c25dd75d5aec6fe40e5d646e63fdb24e2a5697aae02b2663",
+                            "source": "0x2D9Bf9C1beFd77C094461df615bdbE905895f7C6",
+                            "block_unix_time": 1744125659,
+                            "tx_type": "swap",
+                            "address": "0x2D9Bf9C1beFd77C094461df615bdbE905895f7C6",
+                            "owner": "0xE76aDA2ADE5585859789b3500DDE494e5479fb75",
+                            "block_number": 22225044,
+                            "volume_usd": 93.83098732647694,
+                            "volume": 93.87475571536639,
+                            "ins_index": 4,
+                            "interacted_program_id": "0x45312ea0eFf7E09C83CBE249fa1d7598c4C8cd4e"
+                          }
+                        ],
+                        "has_next": true
+                      },
+                      "success": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Bad request"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized. API key is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Unauthorized"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden. Request is blacklisted or not whitelisted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Access Denied"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests. Rate limit reached",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Too many requests"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Internal Server Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-trader-txs-seek_by_time"
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-KEY",
+        "description": "API key for authentication"
+      }
+    }
+  },
+  "security": [
+    {
+      "apiKeyAuth": []
+    }
+  ],
+  "x-extras": {
+    "websocket": {
+      "ohlcv": {
+        "summary": "Price (Token/Pairs)",
+        "description": "Receive real-time updates of candles for tokens or token pairs.",
+        "operationId": "subscribe-price"
+      },
+      "txs": {
+        "summary": "Transactions",
+        "description": "Receive real-time updates of token transactions. ",
+        "operationId": "subscribe_txs"
+      },
+      "base_quote_price": {
+        "summary": "Base/Quote Price",
+        "description": "Receive real-time updates of candles for any token pairs without needing to input a specific pair address.",
+        "operationId": "subscribe_base_quote_price"
+      },
+      "token_new_listing": {
+        "summary": "New Token Listings",
+        "description": "Receive real-time updates of newly listed tokens.",
+        "operationId": "subscribe_token_new_listing"
+      },
+      "new_pair": {
+        "summary": "New Trading Pairs",
+        "description": "Receive real-time updates of newly traded pairs.",
+        "operationId": "subscribe_new_pair"
+      },
+      "large_trade_txs": {
+        "summary": "Large Trade Transactions",
+        "description": "Receive real-time updates for for large trade transactions exceeding a specified threshold.",
+        "operationId": "subscribe_large_trade_txs"
+      },
+      "wallet_txs": {
+        "summary": "Wallet Transactions",
+        "description": "Receive real-time transaction updates for specific wallet addresses.",
+        "operationId": "subscribe_wallet_txs"
+      }
+    },
+    "ranks": [
+      "/defi/token_overview",
+      "/defi/multi_price",
+      "/defi/historical_price_unix",
+      "/defi/ohlcv",
+      "/defi/ohlcv/base_quote",
+      "/defi/v3/token/trade-data/multiple",
+      "/defi/price",
+      "/defi/token_security",
+      "/defi/history_price",
+      "/defi/v3/token/market-data",
+      "/defi/token_creation_info",
+      "/defi/v3/token/trade-data/single",
+      "/defi/txs/token",
+      "/defi/v3/token/holder",
+      "/v1/wallet/token_list",
+      "/defi/v2/markets",
+      "/defi/token_trending",
+      "/defi/tokenlist",
+      "/defi/v3/token/market-data/multiple",
+      "/defi/ohlcv/pair",
+      "/defi/txs/pair",
+      "/defi/price_volume/multi",
+      "/defi/txs/token/seek_by_time",
+      "/defi/v3/token/meta-data/single",
+      "/v1/wallet/tx_list",
+      "/defi/price_volume/single",
+      "/defi/v3/search",
+      "/defi/v3/pair/overview/single",
+      "/defi/v3/token/meta-data/multiple",
+      "/defi/v2/tokens/new_listing",
+      "/defi/v3/token/txs",
+      "/defi/v2/tokens/top_traders",
+      "/defi/v3/token/list/scroll",
+      "/v1/wallet/token_balance",
+      "/defi/v3/token/list",
+      "/defi/v3/pair/overview/multiple",
+      "/trader/txs/seek_by_time",
+      "/trader/gainers-losers",
+      "/defi/v3/txs",
+      "/defi/v3/token/mint-burn-txs",
+      "/defi/txs/pair/seek_by_time",
+      "/defi/networks",
+      "/defi/v3/all-time/trades/multiple",
+      "/defi/v3/all-time/trades/single",
+      "/defi/v3/txs/latest-block",
+      "/v1/wallet/list_supported_chain"
+    ]
+  },
+  "x-samples-languages": [
+    "shell",
+    "python",
+    "javascript",
+    "go"
+  ]
+}
+```

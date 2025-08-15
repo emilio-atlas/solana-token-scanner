@@ -1,0 +1,542 @@
+# Price - Multiple
+
+Retrieve the latest price information for multiple tokens. Maximum 100 tokens
+
+<Tabs>
+  <Tab title="Usage Note">
+    * This endpoint has `POST` method, request payload is required.
+    * Always use the checksum contract address on supported chains.
+    * Solana and EVM chains will have different response schemas.
+    * Separate token addresses in string by commas (,)
+    * Response may be `null` or missing data if the token is unknown or unsupported.
+    * Cache or throttle requests to avoid hitting rate limits.
+  </Tab>
+
+  <Tab title="Accessibility">
+    * Lite
+    * Starter
+    * Premium
+    * Business
+    * Enterprise
+  </Tab>
+
+  <Tab title="Chain Supported">
+    **All chain ⛓️ ✨**
+  </Tab>
+</Tabs>
+
+<Accordion title="Ideas 💡" icon="fa-info-circle">
+  * Efficiently fetch prices for multiple tokens in one request.
+  * Ideal for portfolio trackers, token lists, or price comparison tools.
+  * Combine with multi-volume and liquidity endpoints for full token overviews.
+  * Useful for minimizing API calls when displaying multiple assets.
+</Accordion>
+
+# OpenAPI definition
+
+```json
+{
+  "openapi": "3.1.0",
+  "info": {
+    "version": "1.1.0",
+    "title": "Birdeye Data Services APIs",
+    "description": "To utilize the Birdeye Data Services APIs, an API key is required for authentication. You can obtain an API key by signing up for a bds.birdeye.so account and generating an API key in your account settings. Include this API key in the headers of your API requests for authentication.\n\nHere's a step-by-step guide on how to obtain an API key: [Birdeye Data Services Authentication and API Keys](https://docs.birdeye.so/docs/authentication-api-keys)"
+  },
+  "servers": [
+    {
+      "url": "https://public-api.birdeye.so"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Price & OHLCV"
+    }
+  ],
+  "paths": {
+    "/defi/multi_price": {
+      "post": {
+        "tags": [
+          "Price & OHLCV"
+        ],
+        "summary": "Price - Multiple",
+        "description": "Retrieve the latest price information for multiple tokens. Maximum 100 tokens",
+        "parameters": [
+          {
+            "name": "x-chain",
+            "description": "A chain name listed in supported networks.",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "solana",
+                "ethereum",
+                "arbitrum",
+                "avalanche",
+                "bsc",
+                "optimism",
+                "polygon",
+                "base",
+                "zksync",
+                "monad",
+                "sui",
+                "aptos",
+                "fogo",
+                "mantle",
+                "sui"
+              ],
+              "default": "solana"
+            }
+          },
+          {
+            "name": "check_liquidity",
+            "description": "Specify the liquidity value to check.",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            },
+            "example": 100
+          },
+          {
+            "name": "include_liquidity",
+            "description": "Specify whether to include liquidity in the response.",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "enum": [
+                true,
+                false
+              ]
+            }
+          },
+          {
+            "name": "ui_amount_mode",
+            "description": "Indicate whether to use the scaled amount for scaled ui amount tokens. Only support solana",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "raw",
+                "scaled",
+                "both"
+              ],
+              "default": "raw"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "JSON object containing price values and update time of multiple tokens",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "A hashmap with token addresses as keys and the price object as value",
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": [
+                          "value",
+                          "updateUnixTime",
+                          "updateHumanTime",
+                          "priceChange24h"
+                        ],
+                        "properties": {
+                          "value": {
+                            "type": "number"
+                          },
+                          "updateUnixTime": {
+                            "type": "integer"
+                          },
+                          "updateHumanTime": {
+                            "type": "string"
+                          },
+                          "priceChange24h": {
+                            "type": "number"
+                          },
+                          "priceInNative": {
+                            "type": "number"
+                          },
+                          "liquidity": {
+                            "type": "number"
+                          },
+                          "isScaledUiToken": {
+                            "type": "boolean"
+                          },
+                          "scaledValue": {
+                            "type": "number"
+                          },
+                          "multiplier": {
+                            "type": "number"
+                          },
+                          "scaledPriceInNative": {
+                            "type": "number"
+                          }
+                        },
+                        "x-readme-ref-name": "DefiPriceObject"
+                      },
+                      "maxProperties": 10
+                    }
+                  },
+                  "x-readme-ref-name": "DefiMultiPriceResponse"
+                },
+                "examples": {
+                  "Solana": {
+                    "value": {
+                      "success": true,
+                      "data": {
+                        "So11111111111111111111111111111111111111112": {
+                          "isScaledUiToken": false,
+                          "value": 127.32916175338693,
+                          "updateUnixTime": 1726673192,
+                          "updateHumanTime": "2024-09-18T15:26:32",
+                          "priceInNative": 1,
+                          "priceChange24h": -5.833510393308625,
+                          "liquidity": 7026264396
+                        },
+                        "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263": {
+                          "isScaledUiToken": false,
+                          "value": 0.00001598090539282,
+                          "updateUnixTime": 1726673185,
+                          "updateHumanTime": "2024-09-18T15:26:25",
+                          "priceInNative": 1.2583e-7,
+                          "priceChange24h": -4.766925300538944,
+                          "liquidity": 1234414
+                        }
+                      }
+                    }
+                  },
+                  "EVM": {
+                    "value": {
+                      "success": true,
+                      "data": {
+                        "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2": {
+                          "value": 2600,
+                          "updateUnixTime": 1726673192,
+                          "updateHumanTime": "2024-09-18T15:26:32",
+                          "priceChange24h": -5.833510393308625,
+                          "liquidity": 7026264396
+                        },
+                        "0x6982508145454Ce325dDbE47a25d4ec3d2311933": {
+                          "value": 9.58e-7,
+                          "updateUnixTime": 1726673185,
+                          "updateHumanTime": "2024-09-18T15:26:25",
+                          "priceChange24h": -4.766925300538944,
+                          "liquidity": 1431513
+                        }
+                      }
+                    }
+                  },
+                  "SolanaScaledUIAmount": {
+                    "value": {
+                      "data": {
+                        "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ": {
+                          "isScaledUiToken": true,
+                          "value": 404.21180826549516,
+                          "updateUnixTime": 1751369725,
+                          "updateHumanTime": "2025-07-01T11:35:25",
+                          "priceInNative": 2.71366223488443,
+                          "priceChange24h": 4.268112150090328,
+                          "scaledValue": 404.21180826549516,
+                          "multiplier": 1,
+                          "scaledPriceInNative": 2.71366223488443
+                        },
+                        "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263": {
+                          "isScaledUiToken": false,
+                          "value": 0.000013874375132396532,
+                          "updateUnixTime": 1751369771,
+                          "updateHumanTime": "2025-07-01T11:36:11",
+                          "priceInNative": 9.314514583570637e-8,
+                          "priceChange24h": -4.55999840357565
+                        }
+                      },
+                      "success": true
+                    }
+                  },
+                  "MissingMultiPrice": {
+                    "value": {
+                      "success": true,
+                      "data": {
+                        "So11111111111111111111111111111111111111112": null,
+                        "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Bad request"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized. API key is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Unauthorized"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden. Request is blacklisted or not whitelisted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Access Denied"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests. Rate limit reached",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Too many requests"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Internal Server Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "required": [
+                      "list_address"
+                    ],
+                    "type": "object",
+                    "properties": {
+                      "list_address": {
+                        "type": "string",
+                        "default": "So11111111111111111111111111111111111111112,DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+                      }
+                    },
+                    "x-readme-ref-name": "ListAddressBody"
+                  }
+                ],
+                "x-readme-ref-name": "MultiPriceBody"
+              },
+              "examples": {
+                "solana": {
+                  "value": {
+                    "list_address": "So11111111111111111111111111111111111111112,DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "operationId": "post-defi-multi_price"
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-KEY",
+        "description": "API key for authentication"
+      }
+    }
+  },
+  "security": [
+    {
+      "apiKeyAuth": []
+    }
+  ],
+  "x-extras": {
+    "websocket": {
+      "ohlcv": {
+        "summary": "Price (Token/Pairs)",
+        "description": "Receive real-time updates of candles for tokens or token pairs.",
+        "operationId": "subscribe-price"
+      },
+      "txs": {
+        "summary": "Transactions",
+        "description": "Receive real-time updates of token transactions. ",
+        "operationId": "subscribe_txs"
+      },
+      "base_quote_price": {
+        "summary": "Base/Quote Price",
+        "description": "Receive real-time updates of candles for any token pairs without needing to input a specific pair address.",
+        "operationId": "subscribe_base_quote_price"
+      },
+      "token_new_listing": {
+        "summary": "New Token Listings",
+        "description": "Receive real-time updates of newly listed tokens.",
+        "operationId": "subscribe_token_new_listing"
+      },
+      "new_pair": {
+        "summary": "New Trading Pairs",
+        "description": "Receive real-time updates of newly traded pairs.",
+        "operationId": "subscribe_new_pair"
+      },
+      "large_trade_txs": {
+        "summary": "Large Trade Transactions",
+        "description": "Receive real-time updates for for large trade transactions exceeding a specified threshold.",
+        "operationId": "subscribe_large_trade_txs"
+      },
+      "wallet_txs": {
+        "summary": "Wallet Transactions",
+        "description": "Receive real-time transaction updates for specific wallet addresses.",
+        "operationId": "subscribe_wallet_txs"
+      }
+    },
+    "ranks": [
+      "/defi/token_overview",
+      "/defi/multi_price",
+      "/defi/historical_price_unix",
+      "/defi/ohlcv",
+      "/defi/ohlcv/base_quote",
+      "/defi/v3/token/trade-data/multiple",
+      "/defi/price",
+      "/defi/token_security",
+      "/defi/history_price",
+      "/defi/v3/token/market-data",
+      "/defi/token_creation_info",
+      "/defi/v3/token/trade-data/single",
+      "/defi/txs/token",
+      "/defi/v3/token/holder",
+      "/v1/wallet/token_list",
+      "/defi/v2/markets",
+      "/defi/token_trending",
+      "/defi/tokenlist",
+      "/defi/v3/token/market-data/multiple",
+      "/defi/ohlcv/pair",
+      "/defi/txs/pair",
+      "/defi/price_volume/multi",
+      "/defi/txs/token/seek_by_time",
+      "/defi/v3/token/meta-data/single",
+      "/v1/wallet/tx_list",
+      "/defi/price_volume/single",
+      "/defi/v3/search",
+      "/defi/v3/pair/overview/single",
+      "/defi/v3/token/meta-data/multiple",
+      "/defi/v2/tokens/new_listing",
+      "/defi/v3/token/txs",
+      "/defi/v2/tokens/top_traders",
+      "/defi/v3/token/list/scroll",
+      "/v1/wallet/token_balance",
+      "/defi/v3/token/list",
+      "/defi/v3/pair/overview/multiple",
+      "/trader/txs/seek_by_time",
+      "/trader/gainers-losers",
+      "/defi/v3/txs",
+      "/defi/v3/token/mint-burn-txs",
+      "/defi/txs/pair/seek_by_time",
+      "/defi/networks",
+      "/defi/v3/all-time/trades/multiple",
+      "/defi/v3/all-time/trades/single",
+      "/defi/v3/txs/latest-block",
+      "/v1/wallet/list_supported_chain"
+    ]
+  },
+  "x-samples-languages": [
+    "shell",
+    "python",
+    "javascript",
+    "go"
+  ]
+}
+```

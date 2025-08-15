@@ -1,0 +1,585 @@
+# OHLCV
+
+Retrieve candlestick data in OHLCV format of a specified token. Maximum 1000 records.
+
+<Tabs>
+  <Tab title="Accessibility">
+    * Lite
+    * Starter
+    * Premium
+    * Business
+    * Enterprise
+  </Tab>
+
+  <Tab title="Chain Supported">
+    **All chain ⛓️ ✨**
+  </Tab>
+</Tabs>
+
+<Accordion title="Ideas 💡" icon="fa-info-circle">
+  * Useful for generating candlestick charts (Open, High, Low, Close, Volume).
+  * Ideal for visualizing token price trends across time intervals.
+  * Supports custom granularity (1m, 5m, 1h, 1d) for different chart types.
+  * Great for technical analysis tools, trading dashboards, or historical backtesting.
+</Accordion>
+
+# OpenAPI definition
+
+```json
+{
+  "openapi": "3.1.0",
+  "info": {
+    "version": "1.1.0",
+    "title": "Birdeye Data Services APIs",
+    "description": "To utilize the Birdeye Data Services APIs, an API key is required for authentication. You can obtain an API key by signing up for a bds.birdeye.so account and generating an API key in your account settings. Include this API key in the headers of your API requests for authentication.\n\nHere's a step-by-step guide on how to obtain an API key: [Birdeye Data Services Authentication and API Keys](https://docs.birdeye.so/docs/authentication-api-keys)"
+  },
+  "servers": [
+    {
+      "url": "https://public-api.birdeye.so"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Price & OHLCV"
+    }
+  ],
+  "paths": {
+    "/defi/ohlcv": {
+      "get": {
+        "tags": [
+          "Price & OHLCV"
+        ],
+        "summary": "OHLCV",
+        "description": "Retrieve candlestick data in OHLCV format of a specified token. Maximum 1000 records.",
+        "parameters": [
+          {
+            "name": "x-chain",
+            "description": "A chain name listed in supported networks.",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "solana",
+                "ethereum",
+                "arbitrum",
+                "avalanche",
+                "bsc",
+                "optimism",
+                "polygon",
+                "base",
+                "zksync",
+                "monad",
+                "sui",
+                "aptos",
+                "fogo",
+                "mantle",
+                "sui"
+              ],
+              "default": "solana"
+            }
+          },
+          {
+            "name": "address",
+            "description": "The address of the token contract.",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "wsol": {
+                "value": "So11111111111111111111111111111111111111112"
+              },
+              "solana": {
+                "value": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+              },
+              "ethereum": {
+                "value": "0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce"
+              },
+              "solana_scaled_ui": {
+                "value": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh"
+              }
+            }
+          },
+          {
+            "name": "type",
+            "description": "OHLCV time frame.",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1m",
+                "3m",
+                "5m",
+                "15m",
+                "30m",
+                "1H",
+                "2H",
+                "4H",
+                "6H",
+                "8H",
+                "12H",
+                "1D",
+                "3D",
+                "1W",
+                "1M"
+              ]
+            },
+            "example": "15m"
+          },
+          {
+            "name": "currency",
+            "description": "Currency in which OHLCV data is presented. Choose between usd or native token.",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "usd",
+              "enum": [
+                "usd",
+                "native"
+              ]
+            }
+          },
+          {
+            "name": "time_from",
+            "description": "Specify the start time using unix timestamps in seconds",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000000000
+            },
+            "example": 1726700000
+          },
+          {
+            "name": "time_to",
+            "description": "Specify the end time using unix timestamps in seconds",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000000000
+            },
+            "example": 1726704000
+          },
+          {
+            "name": "ui_amount_mode",
+            "description": "Indicate whether to use the scaled amount for scaled ui amount tokens. Only support solana",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "raw",
+                "scaled",
+                "both"
+              ],
+              "default": "raw"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "JSON object containing list of ohlcv  data of a token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "isScaledUiToken": {
+                          "type": "boolean"
+                        },
+                        "multiplier": {
+                          "type": "number"
+                        },
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "o",
+                              "h",
+                              "l",
+                              "c",
+                              "v",
+                              "address",
+                              "type",
+                              "unixTime",
+                              "currency"
+                            ],
+                            "properties": {
+                              "o": {
+                                "type": "number"
+                              },
+                              "h": {
+                                "type": "number"
+                              },
+                              "l": {
+                                "type": "number"
+                              },
+                              "c": {
+                                "type": "number"
+                              },
+                              "v": {
+                                "type": "number"
+                              },
+                              "address": {
+                                "type": "string"
+                              },
+                              "type": {
+                                "type": "string"
+                              },
+                              "unixTime": {
+                                "type": "integer"
+                              },
+                              "currency": {
+                                "type": "string"
+                              },
+                              "scaledO": {
+                                "type": "number"
+                              },
+                              "scaledH": {
+                                "type": "number"
+                              },
+                              "scaledL": {
+                                "type": "number"
+                              },
+                              "scaledC": {
+                                "type": "number"
+                              },
+                              "scaledV": {
+                                "type": "number"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "x-readme-ref-name": "DefiOhlcvResponse"
+                },
+                "examples": {
+                  "Solana": {
+                    "value": {
+                      "success": true,
+                      "data": {
+                        "isScaledUiToken": false,
+                        "items": [
+                          {
+                            "o": 128.27328370924414,
+                            "h": 128.6281001340782,
+                            "l": 127.91200927364626,
+                            "c": 127.97284640184616,
+                            "v": 58641.16636665621,
+                            "unixTime": 1726670700,
+                            "address": "So11111111111111111111111111111111111111112",
+                            "type": "15m",
+                            "currency": "usd"
+                          },
+                          {
+                            "o": 127.97284640184616,
+                            "h": 128.49450996585105,
+                            "l": 127.89354285873108,
+                            "c": 128.04188346328968,
+                            "v": 47861.13031539581,
+                            "unixTime": 1726671600,
+                            "address": "So11111111111111111111111111111111111111112",
+                            "type": "15m",
+                            "currency": "usd"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "SolanaScaledUIAmount": {
+                    "value": {
+                      "data": {
+                        "isScaledUiToken": true,
+                        "multiplier": 1,
+                        "items": [
+                          {
+                            "o": 153.91024638704283,
+                            "h": 153.91535871498587,
+                            "l": 153.90894363533533,
+                            "c": 153.91535871498587,
+                            "v": 0.07037699,
+                            "unixTime": 1751414460,
+                            "scaledO": 153.91024638704283,
+                            "scaledH": 153.91535871498587,
+                            "scaledL": 153.90894363533533,
+                            "scaledC": 153.91535871498587,
+                            "scaledV": 0.07037699,
+                            "address": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+                            "type": "1m",
+                            "currency": "usd"
+                          },
+                          {
+                            "o": 153.91535871498587,
+                            "h": 153.91785401707773,
+                            "l": 153.91535871498587,
+                            "c": 153.91785401707773,
+                            "v": 0.51971038,
+                            "unixTime": 1751414520,
+                            "scaledO": 153.91535871498587,
+                            "scaledH": 153.91785401707773,
+                            "scaledL": 153.91535871498587,
+                            "scaledC": 153.91785401707773,
+                            "scaledV": 0.51971038,
+                            "address": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+                            "type": "1m",
+                            "currency": "usd"
+                          }
+                        ]
+                      },
+                      "success": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Bad request"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized. API key is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Unauthorized"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden. Request is blacklisted or not whitelisted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Access Denied"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests. Rate limit reached",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Too many requests"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "x-readme-ref-name": "ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Internal Server Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-defi-ohlcv"
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-KEY",
+        "description": "API key for authentication"
+      }
+    }
+  },
+  "security": [
+    {
+      "apiKeyAuth": []
+    }
+  ],
+  "x-extras": {
+    "websocket": {
+      "ohlcv": {
+        "summary": "Price (Token/Pairs)",
+        "description": "Receive real-time updates of candles for tokens or token pairs.",
+        "operationId": "subscribe-price"
+      },
+      "txs": {
+        "summary": "Transactions",
+        "description": "Receive real-time updates of token transactions. ",
+        "operationId": "subscribe_txs"
+      },
+      "base_quote_price": {
+        "summary": "Base/Quote Price",
+        "description": "Receive real-time updates of candles for any token pairs without needing to input a specific pair address.",
+        "operationId": "subscribe_base_quote_price"
+      },
+      "token_new_listing": {
+        "summary": "New Token Listings",
+        "description": "Receive real-time updates of newly listed tokens.",
+        "operationId": "subscribe_token_new_listing"
+      },
+      "new_pair": {
+        "summary": "New Trading Pairs",
+        "description": "Receive real-time updates of newly traded pairs.",
+        "operationId": "subscribe_new_pair"
+      },
+      "large_trade_txs": {
+        "summary": "Large Trade Transactions",
+        "description": "Receive real-time updates for for large trade transactions exceeding a specified threshold.",
+        "operationId": "subscribe_large_trade_txs"
+      },
+      "wallet_txs": {
+        "summary": "Wallet Transactions",
+        "description": "Receive real-time transaction updates for specific wallet addresses.",
+        "operationId": "subscribe_wallet_txs"
+      }
+    },
+    "ranks": [
+      "/defi/token_overview",
+      "/defi/multi_price",
+      "/defi/historical_price_unix",
+      "/defi/ohlcv",
+      "/defi/ohlcv/base_quote",
+      "/defi/v3/token/trade-data/multiple",
+      "/defi/price",
+      "/defi/token_security",
+      "/defi/history_price",
+      "/defi/v3/token/market-data",
+      "/defi/token_creation_info",
+      "/defi/v3/token/trade-data/single",
+      "/defi/txs/token",
+      "/defi/v3/token/holder",
+      "/v1/wallet/token_list",
+      "/defi/v2/markets",
+      "/defi/token_trending",
+      "/defi/tokenlist",
+      "/defi/v3/token/market-data/multiple",
+      "/defi/ohlcv/pair",
+      "/defi/txs/pair",
+      "/defi/price_volume/multi",
+      "/defi/txs/token/seek_by_time",
+      "/defi/v3/token/meta-data/single",
+      "/v1/wallet/tx_list",
+      "/defi/price_volume/single",
+      "/defi/v3/search",
+      "/defi/v3/pair/overview/single",
+      "/defi/v3/token/meta-data/multiple",
+      "/defi/v2/tokens/new_listing",
+      "/defi/v3/token/txs",
+      "/defi/v2/tokens/top_traders",
+      "/defi/v3/token/list/scroll",
+      "/v1/wallet/token_balance",
+      "/defi/v3/token/list",
+      "/defi/v3/pair/overview/multiple",
+      "/trader/txs/seek_by_time",
+      "/trader/gainers-losers",
+      "/defi/v3/txs",
+      "/defi/v3/token/mint-burn-txs",
+      "/defi/txs/pair/seek_by_time",
+      "/defi/networks",
+      "/defi/v3/all-time/trades/multiple",
+      "/defi/v3/all-time/trades/single",
+      "/defi/v3/txs/latest-block",
+      "/v1/wallet/list_supported_chain"
+    ]
+  },
+  "x-samples-languages": [
+    "shell",
+    "python",
+    "javascript",
+    "go"
+  ]
+}
+```
